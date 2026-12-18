@@ -1,3 +1,5 @@
+import SectionHeader from "./SectionHeader";
+
 const services = [
   {
     title: "Backend APIs",
@@ -22,22 +24,26 @@ const services = [
 export default function Services() {
   return (
     <section id="services" aria-labelledby="services-title" className="section">
-      <div className="row">
-        <div>
-          <h2 id="services-title" className="text-2xl font-semibold tracking-tight">Services</h2>
-          <p className="mt-3 text-muted">Part-time, remote, 10–15 hours a week.</p>
-        </div>
-        <ul className="grid gap-10 lg:grid-cols-3 lg:gap-8">
+      <div className="container">
+        <SectionHeader
+          id="services-title"
+          title="What I can build for you"
+          intro="Part-time and remote, 10–15 hours a week. I can join your existing team and codebase."
+        />
+        <ul className="grid gap-5 lg:grid-cols-3">
           {services.map((s) => (
-            <li key={s.title}>
-              <p aria-hidden="true" className="font-mono text-[0.8125rem] text-muted">
-                <span className="font-medium text-accent">{s.endpoint[0]}</span> {s.endpoint[1]}
+            <li key={s.title} className="flex flex-col overflow-hidden rounded-2xl border border-line bg-surface">
+              <p aria-hidden="true" className="blueprint flex items-center gap-3 px-6 py-4 font-mono text-[0.8125rem]">
+                <span className="rounded bg-amber px-1.5 py-0.5 font-semibold text-navy">{s.endpoint[0]}</span>
+                <span className="truncate">{s.endpoint[1]}</span>
               </p>
-              <h3 className="mt-3 text-lg font-semibold tracking-tight">{s.title}</h3>
-              <p className="mt-2 leading-relaxed text-muted">{s.summary}</p>
-              <ul className="mt-4 space-y-1.5 border-l border-line pl-4 text-[0.9375rem]">
-                {s.items.map((i) => <li key={i}>{i}</li>)}
-              </ul>
+              <div className="flex flex-1 flex-col p-6 md:p-7">
+                <h3 className="display text-2xl">{s.title}</h3>
+                <p className="mt-3 leading-relaxed text-muted">{s.summary}</p>
+                <ul className="square-list mt-6 space-y-2 border-t border-line pt-6 text-[0.9375rem]">
+                  {s.items.map((i) => <li key={i}>{i}</li>)}
+                </ul>
+              </div>
             </li>
           ))}
         </ul>

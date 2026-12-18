@@ -1,7 +1,8 @@
 export default function Footer() {
   return (
-    <footer className="mx-auto max-w-[70rem] border-t border-line px-6 py-8 text-sm text-muted md:px-10">
-      © {new Date().getFullYear()} Zohaib Ahmed, Backend Developer
+    <footer className="container flex flex-wrap justify-between gap-2 pb-10 text-sm text-muted">
+      <span>© {new Date().getFullYear()} Zohaib Ahmed, Backend Developer</span>
+      <span>Islamabad, Pakistan. Working remotely.</span>
     </footer>
   );
 }

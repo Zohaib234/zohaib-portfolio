@@ -15,19 +15,19 @@ export default function Image() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 80,
-          background: "#f6f7f9",
-          color: "#14161b",
+          background: "#0b1d3a",
+          color: "#e8eef8",
         }}
       >
         <div style={{ display: "flex", flexDirection: "column", fontSize: 30 }}>
           <span style={{ fontWeight: 600 }}>Zohaib Ahmed</span>
-          <span style={{ color: "#545b68" }}>Backend Developer</span>
+          <span style={{ color: "#9db0cc" }}>Backend Developer</span>
         </div>
         <div style={{ fontSize: 72, fontWeight: 600, letterSpacing: -2, lineHeight: 1.05, maxWidth: 1060 }}>
           I build Node.js backends with Stripe payments and AI features.
         </div>
-        <div style={{ display: "flex", alignItems: "center", fontSize: 26, color: "#545b68" }}>
-          <div style={{ width: 14, height: 14, borderRadius: 7, background: "#15803d", marginRight: 14 }} />
+        <div style={{ display: "flex", alignItems: "center", fontSize: 26, color: "#9db0cc" }}>
+          <div style={{ width: 14, height: 14, borderRadius: 7, background: "#4ade80", marginRight: 14 }} />
           Available for part-time remote work, 10–15 hours/week
         </div>
       </div>

@@ -1,78 +1,130 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #f6f7f9;
+  --color-navy: #0b1d3a;
+  --color-navy-2: #12284d;
+  --color-on-navy: #e8eef8;
+  --color-on-navy-muted: #9db0cc;
+  --color-amber: #ffb224;
+  --color-paper: #f3f5f8;
   --color-surface: #ffffff;
-  --color-ink: #14161b;
-  --color-muted: #545b68;
-  --color-line: #dfe2e8;
-  --color-accent: #4338ca;
-  --color-accent-soft: #eef0fd;
+  --color-ink: #0b1d3a;
+  --color-muted: #4d5b70;
+  --color-line: #d9dfe8;
+  --color-link: #2449c9;
   --color-live: #15803d;
-  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --color-live-on-navy: #4ade80;
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 }
 
 html {
-  background: var(--color-bg);
+  background: var(--color-paper);
   color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
   scroll-padding-top: 5rem;
 }
-
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }
 
-::selection { background: var(--color-accent); color: #fff; }
+::selection { background: var(--color-amber); color: var(--color-navy); }
 
 :focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-link);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: 6px;
+}
+.on-navy :focus-visible { outline-color: var(--color-amber); }
+
+/* Wide, heavy Archivo for display type. */
+.display {
+  font-stretch: 118%;
+  font-weight: 800;
+  letter-spacing: -0.025em;
 }
 
-/* Section layout: heading in a narrow left column, content on the right. */
-.section {
-  border-top: 1px solid var(--color-line);
-  padding-block: 4.5rem;
+.container {
+  margin-inline: auto;
+  max-width: 76rem;
+  padding-inline: 1.5rem;
 }
 @media (min-width: 768px) {
-  .section { padding-block: 6rem; }
+  .container { padding-inline: 2.5rem; }
 }
 
-.row {
-  display: grid;
-  gap: 1.25rem 4rem;
-}
-@media (min-width: 768px) {
-  .row { grid-template-columns: 13rem minmax(0, 1fr); }
+/* Faint blueprint grid on navy panels. */
+.blueprint {
+  background-color: var(--color-navy);
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+  background-size: 32px 32px;
+  color: var(--color-on-navy);
 }
 
 .btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.5rem;
-  border-radius: 8px;
-  padding: 0.75rem 1.25rem;
-  font-weight: 500;
+  border-radius: 10px;
+  padding: 0.8rem 1.35rem;
+  font-weight: 600;
   font-size: 0.9375rem;
   line-height: 1.25;
-  transition: background-color 0.15s, border-color 0.15s;
+  transition: background-color 0.15s, border-color 0.15s, transform 0.15s;
 }
-.btn-primary { background: var(--color-accent); color: #fff; }
-.btn-primary:hover { background: #3730a3; }
-.btn-secondary { border: 1px solid var(--color-line); background: var(--color-surface); color: var(--color-ink); }
-.btn-secondary:hover { border-color: var(--color-muted); }
+.btn:active { transform: translateY(1px); }
+.btn-amber { background: var(--color-amber); color: var(--color-navy); }
+.btn-amber:hover { background: #ffc24f; }
+.btn-ghost-navy { border: 1px solid rgb(255 255 255 / 0.25); color: var(--color-on-navy); }
+.btn-ghost-navy:hover { border-color: rgb(255 255 255 / 0.6); }
 
 .link {
   display: inline-flex;
   align-items: center;
   gap: 0.125rem;
-  color: var(--color-accent);
-  font-weight: 500;
+  color: var(--color-link);
+  font-weight: 600;
   text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--color-accent) 35%, transparent);
+  text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
   text-underline-offset: 4px;
 }
 .link:hover { text-decoration-color: currentColor; }
+.on-navy .link { color: var(--color-on-navy); }
+
+.section { padding-block: 5rem; }
+@media (min-width: 768px) {
+  .section { padding-block: 7rem; }
+}
+
+.chip {
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+  padding: 0.125rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.4rem;
+  color: var(--color-muted);
+  background: var(--color-paper);
+}
+
+.square-list > li {
+  position: relative;
+  padding-left: 1.1rem;
+}
+.square-list > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+  opacity: 0.35;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .packet { display: none; }
+}

@@ -1,3 +1,5 @@
+import SectionHeader from "./SectionHeader";
+
 const steps = [
   {
     title: "Discovery call",
@@ -19,19 +21,25 @@ const steps = [
 
 export default function HowIWork() {
   return (
-    <section id="process" aria-labelledby="process-title" className="section">
-      <div className="row">
-        <h2 id="process-title" className="text-2xl font-semibold tracking-tight">How I work</h2>
-        <ol className="grid gap-x-10 gap-y-9 sm:grid-cols-2">
+    <section id="process" aria-labelledby="process-title" className="section border-t border-line">
+      <div className="container">
+        <SectionHeader
+          id="process-title"
+          title="How I work"
+          intro="A structured process that keeps a part-time engagement clear and predictable for both sides."
+        />
+        <ol className="grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           {steps.map((s, i) => (
-            <li key={s.title} className="flex gap-4">
-              <span aria-hidden="true" className="font-mono text-sm leading-7 text-accent tabular-nums">
+            <li key={s.title} className="relative">
+              {/* Connector to the next step */}
+              {i < steps.length - 1 && (
+                <span aria-hidden="true" className="absolute left-14 right-0 top-5 hidden border-t border-dashed border-muted/40 lg:block" />
+              )}
+              <span aria-hidden="true" className="display relative grid size-10 place-items-center rounded-full bg-navy text-amber">
                 {i + 1}
               </span>
-              <div>
-                <h3 className="font-semibold leading-7">{s.title}</h3>
-                <p className="mt-1.5 max-w-[46ch] leading-relaxed text-muted">{s.text}</p>
-              </div>
+              <h3 className="display mt-5 text-xl">{s.title}</h3>
+              <p className="mt-2 max-w-[42ch] leading-relaxed text-muted">{s.text}</p>
             </li>
           ))}
         </ol>
