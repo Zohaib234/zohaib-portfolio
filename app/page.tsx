@@ -1,30 +1,30 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import Skills from "@/components/Skills";
-import Experience from "@/components/Experience";
+import Services from "@/components/Services";
 import Projects from "@/components/Projects";
+import Experience from "@/components/Experience";
+import Skills from "@/components/Skills";
 import HowIWork from "@/components/HowIWork";
-import DownloadCV from "@/components/DownloadCV";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
     <>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-amber focus:px-4 focus:py-2 focus:text-navy"
+      >
+        Skip to content
+      </a>
       <Navbar />
-      <main>
+      <main id="main">
         <Hero />
-        <div style={{ background: "var(--bg-2)" }}>
-          <Skills />
-        </div>
+        <Services />
+        <Projects />
         <Experience />
-        <div style={{ background: "var(--bg-2)" }}>
-          <Projects />
-        </div>
+        <Skills />
         <HowIWork />
-        <div style={{ background: "var(--bg-2)" }}>
-          <DownloadCV />
-        </div>
         <Contact />
       </main>
       <Footer />

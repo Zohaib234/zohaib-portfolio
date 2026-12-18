@@ -1,114 +1,56 @@
-"use client";
+import { ArrowUpRight, Mail } from "lucide-react";
+import { CV_PATH, EMAIL, GITHUB, LINKEDIN } from "@/app/site";
 
-const socials = [
-  { label: "GitHub", handle: "@Zohaib234", href: "https://github.com/Zohaib234", icon: "⌥" },
-  { label: "LinkedIn", handle: "zohaib-ahmed-491409232", href: "https://linkedin.com/in/zohaib-ahmed-491409232", icon: "in" },
-  { label: "Email", handle: "zhbah234@gmail.com", href: "mailto:zhbah234@gmail.com", icon: "@" },
+const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent("Project enquiry")}`;
+
+const channels = [
+  { label: "Email", value: EMAIL, href: mailto, external: false },
+  { label: "LinkedIn", value: "zohaib-ahmed-491409232", href: LINKEDIN, external: true },
+  { label: "GitHub", value: "Zohaib234", href: GITHUB, external: true },
 ];
 
 export default function Contact() {
   return (
-    <section
-      id="contact"
-      style={{
-        padding: "6rem 2rem 4rem",
-        maxWidth: 800,
-        margin: "0 auto",
-        textAlign: "center",
-      }}
-    >
-      <div className="font-mono" style={{
-        color: "var(--accent)", fontSize: "12px", letterSpacing: "0.15em", marginBottom: "1rem",
-      }}>
-        05. WHAT'S NEXT
-      </div>
-
-      <h2 className="font-display" style={{
-        fontSize: "clamp(2rem, 5vw, 3.5rem)",
-        fontWeight: 800,
-        letterSpacing: "-0.03em",
-        marginBottom: "1rem",
-      }}>
-        Let's <span className="gradient-text">Work Together</span>
-      </h2>
-
-      <p style={{
-        color: "var(--text-3)",
-        fontSize: "1.1rem",
-        lineHeight: 1.7,
-        maxWidth: 520,
-        margin: "0 auto 3rem",
-      }}>
-        Open to backend, full-stack, or AI integration roles. If you have something interesting to build, I'd love to hear about it.
-      </p>
-
-      <a
-        href="mailto:zhbah234@gmail.com"
-        style={{
-          display: "inline-block",
-          background: "linear-gradient(135deg, var(--accent), var(--cyan))",
-          color: "white",
-          padding: "16px 40px",
-          borderRadius: "10px",
-          fontWeight: 800,
-          fontSize: "1.1rem",
-          textDecoration: "none",
-          fontFamily: "'Plus Jakarta Sans', sans-serif",
-          letterSpacing: "-0.02em",
-          marginBottom: "3rem",
-          boxShadow: "0 10px 40px var(--accent-glow)",
-          transition: "all 0.2s",
-        }}
-      >
-        Say Hello →
-      </a>
-
-      <div style={{
-        display: "flex",
-        justifyContent: "center",
-        gap: "1.5rem",
-        flexWrap: "wrap",
-      }}>
-        {socials.map((s) => (
-          <a
-            key={s.label}
-            href={s.href}
-            target={s.label !== "Email" ? "_blank" : undefined}
-            rel="noopener noreferrer"
-            className="card-hover"
-            style={{
-              background: "var(--surface)",
-              border: "1px solid var(--border)",
-              borderRadius: "10px",
-              padding: "1rem 1.5rem",
-              textDecoration: "none",
-              display: "flex",
-              alignItems: "center",
-              gap: "12px",
-              minWidth: "200px",
-            }}
-          >
-            <div style={{
-              width: 40, height: 40, borderRadius: "8px",
-              background: "rgba(124,109,250,0.15)",
-              border: "1px solid var(--border)",
-              display: "flex", alignItems: "center", justifyContent: "center",
-              color: "var(--accent)",
-              fontFamily: "'DM Mono', monospace",
-              fontWeight: 700,
-            }}>
-              {s.icon}
+    <section id="contact" aria-labelledby="contact-title" className="section border-t border-line">
+      <div className="container">
+        <div className="blueprint on-navy grid gap-12 rounded-3xl p-7 sm:p-10 md:p-14 lg:grid-cols-[1.3fr_1fr] lg:items-end">
+          <div>
+            <h2 id="contact-title" className="display max-w-[14ch] text-[clamp(2.25rem,5vw,4rem)] leading-[0.98] text-balance">
+              Tell me what you’re building.
+            </h2>
+            <p className="mt-6 max-w-[52ch] text-lg leading-relaxed text-on-navy-muted">
+              I take on part-time remote contracts of 10–15 hours a week with startups and small
+              businesses. Send a short note about your product and where the backend needs help.
+            </p>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <a href={mailto} className="btn btn-amber">
+                <Mail size={18} aria-hidden="true" />
+                Email me about your project
+              </a>
+              <a href={CV_PATH} target="_blank" rel="noopener" className="btn btn-ghost-navy">
+                View CV (PDF)<span className="sr-only">, opens in a new tab</span>
+              </a>
             </div>
-            <div style={{ textAlign: "left" }}>
-              <div className="font-mono" style={{ fontSize: "11px", color: "var(--text-3)", letterSpacing: "0.1em" }}>
-                {s.label.toUpperCase()}
+          </div>
+
+          <dl className="divide-y divide-white/10 border-y border-white/10">
+            {channels.map((c) => (
+              <div key={c.label} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-4">
+                <dt className="text-sm text-on-navy-muted">{c.label}</dt>
+                <dd>
+                  <a
+                    href={c.href}
+                    {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    className="link break-all"
+                  >
+                    {c.value}
+                    {c.external && <ArrowUpRight size={16} aria-hidden="true" className="shrink-0" />}
+                  </a>
+                </dd>
               </div>
-              <div style={{ color: "var(--accent-2)", fontSize: "13px", fontWeight: 600 }}>
-                {s.handle}
-              </div>
-            </div>
-          </a>
-        ))}
+            ))}
+          </dl>
+        </div>
       </div>
     </section>
   );

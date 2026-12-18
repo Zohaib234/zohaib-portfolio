@@ -1,44 +1,35 @@
-# Zohaib Ahmed — Portfolio Website
+# Zohaib Ahmed — Portfolio
 
-Built with **Next.js 15**, **TypeScript**, and **Tailwind CSS**.
+Next.js 16 (App Router), TypeScript, Tailwind CSS v4. Deployed on Vercel from the `main` branch at [www.zohaibkhoso.dev](https://www.zohaibkhoso.dev).
 
-## 🚀 Deploy to Vercel
-
-1. Push this repo to GitHub
-2. Import it in [vercel.com](https://vercel.com)
-3. Add your custom domain `zohaibkhoso.dev` in Vercel's Domain settings
-
-## 🛠 Local Development
+## Local development
 
 ```bash
 npm install
-npm run dev
+npm run dev      # http://localhost:3000
+npm run lint
+npm run build && npm start   # production build
 ```
 
-## 📁 Project Structure
+## Where things live
 
-- `app/` — Next.js App Router (layout, page, globals.css)
-- `components/` — All page sections (Navbar, Hero, Skills, Experience, Projects, Contact, Footer)
-- `public/profile.jpg` — Your profile photo
+- `app/site.ts`: email, CV path, social links and site URL
+- `app/page.tsx`: the order of the page sections
+- `components/`: one file per section
+- `app/globals.css`: colours and fonts (`@theme`) and the shared layout classes
+- `app/robots.ts`, `app/sitemap.ts`, `app/opengraph-image.tsx`: SEO files
+- `public/Zohaib_Ahmed_Backend_Developer_CV.pdf`: the CV. The old `/Zohaib_Ahmed_CV.pdf` address redirects to it (see `next.config.ts`)
 
-## 🎬 Adding Project Demo Videos
+## Adding a project demo video
 
-Click the **"🎬 Demo Video"** button on any project card and paste the Google Drive link.
+In `components/Projects.tsx`, set the project's `demo` field to the full video URL:
 
-**To set up Google Drive links:**
-1. Upload your screen recording to Google Drive
-2. Right-click → Share → Anyone with link → Viewer
-3. Copy the link and paste into the video modal
+```ts
+demo: "https://www.youtube.com/watch?v=...",
+```
 
-## 🔍 SEO
+The "Demo video" link appears only when `demo` is not empty.
 
-- Full Open Graph tags
-- JSON-LD structured data
-- Canonical URL set to `zohaibkhoso.dev`
-- Metadata configured in `app/layout.tsx`
+## Updating the CV
 
-## ✏️ Customization
-
-- Update project video links permanently in `components/Projects.tsx`
-- Swap profile photo: replace `public/profile.jpg`
-- Colors: edit CSS variables in `app/globals.css`
+Replace `public/Zohaib_Ahmed_Backend_Developer_CV.pdf` with a file of the same name.

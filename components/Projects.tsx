@@ -1,191 +1,255 @@
-"use client";
+import { ArrowUpRight } from "lucide-react";
+import SectionHeader from "./SectionHeader";
 
-const projects = [
+type Link = { label: string; href: string };
+type Project = {
+  name: string;
+  subtitle: string;
+  context?: string;
+  status: "Live" | "In development" | "Contract";
+  problem: string;
+  built: string[];
+  stack: string[];
+  links: Link[];
+  // Paste a full video URL (YouTube, Google Drive, Loom) to show a "Demo video" link.
+  demo: string;
+};
+
+// MBO is shown as the featured project, with its modules as tiles.
+const mbo = {
+  name: "MBO",
+  subtitle: "Muslim Business Organisation",
+  context: "Work at ISS",
+  problem:
+    "A community app on iOS and Android. Its Flutter app and React admin panel share one Node.js backend that needed payments, a Quran module and messaging between users.",
+  modules: [
+    { title: "Stripe payments", text: "Worked on the payment system that handles payments in the app." },
+    { title: "Quran module", text: "Backend features with multi-language and Tafseer support." },
+    { title: "Direct messaging", text: "Chat between users of the app." },
+    { title: "Incident reporting", text: "OTP-verified evidence access, ZIP export and PDF case summaries." },
+  ],
+  stack: ["Node.js", "Express", "MongoDB", "Stripe"],
+  links: [
+    { label: "App Store", href: "https://apps.apple.com/pk/app/mbo/id6751973179" },
+    { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.mboapp.mbo.android&hl=en" },
+    { label: "Website", href: "https://muslimbusinessorganisation.co.uk" },
+  ],
+  demo: "",
+};
+
+export const projects: Project[] = [
   {
     name: "Inforato",
-    tagline: "AI-powered e-commerce with virtual try-on",
-    description:
-      "Full-stack AI e-commerce platform with virtual try-on functionality and intelligent product recommendations. Live on web and mobile stores.",
-    tech: ["NestJS", "React", "Flutter", "KlingAI", "FastAPI", "AWS"],
-    links: {
-      web: "https://inforato.com/",
-      playstore: "https://play.google.com/store/apps/details?id=com.imatpro.app",
-      youtube: "https://www.youtube.com/watch?v=INFORATO_VIDEO_ID",
-    },
-    status: "LIVE",
-    color: "#7c6dfa",
-    emoji: "🛍️",
+    subtitle: "AI e-commerce platform",
+    status: "Live",
+    problem:
+      "An online store for web and Android that needed AI virtual try-on and product recommendations alongside its catalog, accounts and orders.",
+    built: [
+      "The NestJS backend from scratch: catalog, authentication and order flow",
+      "AWS infrastructure, with product images stored and served through S3",
+      "Backend support for AI virtual try-on and product recommendations",
+    ],
+    stack: ["NestJS", "MongoDB", "FastAPI", "KlingAI", "AWS", "React", "Flutter"],
+    links: [
+      { label: "Website", href: "https://inforato.com/" },
+      { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.imatpro.app" },
+    ],
+    demo: "",
   },
   {
     name: "Ascenders Online",
-    tagline: "University entrance test prep app",
-    description:
-      "Mobile + web platform for students to prepare for university entrance tests. Features structured quizzes, performance tracking, and admin panel.",
-    tech: ["Flutter", "Express.js", "PostgreSQL", "AWS", "React", "FastAPI"],
-    links: {
-      web: "https://ascendersonline.com/",
-      playstore: "https://play.google.com/store/apps/details?id=com.ascenders.online",
-      youtube: "https://www.youtube.com/watch?v=ASCENDERS_VIDEO_ID",
-    },
-    status: "LIVE",
-    color: "#06b6d4",
-    emoji: "🎓",
+    subtitle: "Entrance exam preparation",
+    status: "Live",
+    problem:
+      "Students preparing for university entrance tests needed practice quizzes and timed mock tests, with many of them taking tests at the same time.",
+    built: [
+      "Quizzes, timed mock tests and a performance dashboard",
+      "A React admin panel for managing content",
+      "PostgreSQL on AWS RDS, set up and indexed for many simultaneous test takers",
+    ],
+    stack: ["Express.js", "FastAPI", "PostgreSQL", "AWS", "React", "Flutter"],
+    links: [
+      { label: "Website", href: "https://ascendersonline.com/" },
+      { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.ascenders.online" },
+    ],
+    demo: "",
   },
   {
-    name: "Home Services App",
-    tagline: "On-demand home service dispatch platform",
-    description:
-      "Ride-hailing-style platform for home service professionals. Built intelligent dispatch, real-time tracking, Firebase push notifications, and Stripe payments.",
-    tech: ["Node.js", "Stripe", "Firebase FCM", "Google Maps", "REST"],
-    links: {
-      playstore: "https://play.google.com/store/apps/details?id=com.incode.homeservices_app",
-      youtube: "https://www.youtube.com/watch?v=HOMESERVICES_VIDEO_ID",
-    },
-    status: "LIVE",
-    color: "#10b981",
-    emoji: "🏠",
+    name: "Home services",
+    subtitle: "On-demand bookings and dispatch",
+    context: "Work at ITShifts",
+    status: "Live",
+    problem:
+      "Customers book home services and a nearby worker has to be assigned, tracked and paid in real time.",
+    built: [
+      "Real-time job dispatch that assigns nearby workers by location",
+      "Stripe subscriptions, payment intents, webhooks, refunds and failed-charge handling",
+      "Live tracking and routing with Google Maps Directions, Geocoding and Distance Matrix",
+      "Push notifications on Android and iOS with Firebase Cloud Messaging",
+    ],
+    stack: ["Node.js", "Stripe", "Google Maps APIs", "Firebase", "Swagger"],
+    links: [
+      { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.incode.homeservices_app" },
+    ],
+    demo: "",
   },
   {
     name: "TableToChat",
-    tagline: "Query your spreadsheets with plain English",
-    description:
-      "SaaS platform where users upload Excel/CSV files and query tabular data using natural language. LLM-powered responses with Elasticsearch backend.",
-    tech: ["Express.js", "React", "Elasticsearch", "LLMs", "MongoDB", "GCS"],
-    links: {
-      youtube: "https://www.youtube.com/watch?v=TABLETOCHAT_VIDEO_ID",
-    },
-    status: "IN DEV",
-    color: "#f59e0b",
-    emoji: "📊",
+    subtitle: "Ask questions of spreadsheet data",
+    status: "In development",
+    problem:
+      "Getting answers out of Excel and CSV files usually means writing formulas or queries. Users should be able to ask in plain English.",
+    built: [
+      "The full pipeline: file upload, schema detection and indexing",
+      "LLM translation of plain-English questions into Elasticsearch queries",
+      "A multi-tenant data model with per-user file isolation and usage limits",
+    ],
+    stack: ["Express.js", "Elasticsearch", "MongoDB", "LLMs", "Google Cloud Storage", "React"],
+    links: [],
+    demo: "",
   },
   {
     name: "DocuQuik",
-    tagline: "Chat with your technical documentation",
-    description:
-      "AI-powered documentation platform. Implemented RAG pipelines and vector databases for semantic search, plus OpenMeter + Paddle billing.",
-    tech: ["FastAPI", "RAG", "Vector DB", "OpenAI", "OpenMeter", "Paddle"],
-    links: {
-      youtube: "https://www.youtube.com/watch?v=DOCUQUIK_VIDEO_ID",
-    },
-    status: "CONTRACT",
-    color: "#a78bfa",
-    emoji: "📄",
+    subtitle: "Chat with technical documents",
+    status: "Contract",
+    problem:
+      "Users upload long technical documents and want answers to their questions in plain English, without reading everything.",
+    built: [
+      "The FastAPI backend for the platform",
+      "A RAG pipeline: ingestion, chunking, embeddings, vector storage and answers through the OpenAI API",
+      "OpenMeter usage tracking, Paddle subscription billing and async task queues",
+    ],
+    stack: ["FastAPI", "OpenAI API", "Vector database", "OpenMeter", "Paddle"],
+    links: [],
+    demo: "",
   },
 ];
 
+// MBO is live too, hence the + 1.
+export const liveProjectCount = projects.filter((p) => p.status === "Live").length + 1;
+
+const withDemo = (links: Link[], demo: string) => (demo ? [...links, { label: "Demo video", href: demo }] : links);
+
+// Grid spans: three cards across, then two wider ones on large screens.
+const spans = ["lg:col-span-2", "lg:col-span-2", "lg:col-span-2", "lg:col-span-3", "md:col-span-2 lg:col-span-3"];
+
 export default function Projects() {
-  const statusColor: Record<string, string> = {
-    LIVE: "#10b981",
-    "IN DEV": "#f59e0b",
-    CONTRACT: "#a78bfa",
-  };
-
   return (
-    <section
-      id="projects"
-      style={{ padding: "6rem 2rem", maxWidth: 1100, margin: "0 auto" }}
-    >
-      <div style={{ marginBottom: "3.5rem" }}>
-        <div className="font-mono" style={{
-          color: "var(--accent)", fontSize: "12px", letterSpacing: "0.15em", marginBottom: "0.75rem",
-        }}>
-          04. THINGS I'VE SHIPPED
+    <section id="work" aria-labelledby="work-title" className="section border-t border-line bg-surface">
+      <div className="container">
+        <SectionHeader
+          id="work-title"
+          title="Selected work"
+          intro="What each product needed, and the part of the backend I built for it."
+        />
+
+        <Featured />
+
+        <div className="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-6">
+          {projects.map((p, i) => (
+            <article key={p.name} className={`flex flex-col rounded-2xl border border-line bg-paper p-6 transition-colors hover:border-muted/50 md:p-7 ${spans[i]}`}>
+              <header className="flex items-start justify-between gap-4">
+                <div>
+                  <h3 className="display text-2xl">{p.name}</h3>
+                  <p className="mt-1 text-muted">{p.subtitle}</p>
+                </div>
+                <Status status={p.status} />
+              </header>
+              {p.context && <p className="mt-3 w-fit rounded-full bg-navy px-2.5 py-0.5 text-sm font-semibold text-amber">{p.context}</p>}
+
+              <h4 className="mt-6 text-sm font-semibold">Problem</h4>
+              <p className="mt-1.5 leading-relaxed text-muted">{p.problem}</p>
+
+              <h4 className="mt-5 text-sm font-semibold">What I built</h4>
+              <ul className="square-list mt-2 space-y-1.5 leading-relaxed">
+                {p.built.map((b) => <li key={b}>{b}</li>)}
+              </ul>
+
+              <ul aria-label="Stack" className="mt-6 flex flex-wrap gap-1.5">
+                {p.stack.map((t) => <li key={t} className="chip bg-surface">{t}</li>)}
+              </ul>
+
+              <div className="mt-auto">
+                {withDemo(p.links, p.demo).length > 0 && (
+                  <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 border-t border-line pt-5">
+                    {withDemo(p.links, p.demo).map((l) => <ExternalLink key={l.href} link={l} project={p.name} />)}
+                  </div>
+                )}
+              </div>
+            </article>
+          ))}
         </div>
-        <h2 className="font-display" style={{
-          fontSize: "clamp(2rem, 4vw, 3rem)", fontWeight: 800, letterSpacing: "-0.02em",
-        }}>
-          Featured <span className="gradient-text">Projects</span>
-        </h2>
-      </div>
-
-      <div style={{
-        display: "grid",
-        gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))",
-        gap: "1.5rem",
-      }}>
-        {projects.map((project) => (
-          <div
-            key={project.name}
-            className="card-hover"
-            style={{
-              background: "var(--surface)",
-              border: "1px solid var(--border)",
-              borderRadius: "16px",
-              padding: "1.75rem",
-              display: "flex",
-              flexDirection: "column",
-              position: "relative",
-              overflow: "hidden",
-            }}
-          >
-            <div style={{
-              position: "absolute", top: 0, left: 0, right: 0, height: "3px",
-              background: `linear-gradient(90deg, ${project.color}, transparent)`,
-            }} />
-
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "1rem" }}>
-              <div style={{ fontSize: "2rem" }}>{project.emoji}</div>
-              <span style={{
-                background: `${statusColor[project.status]}20`,
-                border: `1px solid ${statusColor[project.status]}40`,
-                color: statusColor[project.status],
-                padding: "3px 10px", borderRadius: "20px",
-                fontSize: "11px", fontFamily: "'DM Mono', monospace",
-              }}>
-                {project.status}
-              </span>
-            </div>
-
-            <h3 className="font-display" style={{ fontSize: "1.25rem", fontWeight: 800, marginBottom: "4px" }}>{project.name}</h3>
-            <p style={{ color: project.color, fontSize: "13px", fontWeight: 600, marginBottom: "0.8rem" }}>{project.tagline}</p>
-            <p style={{ color: "var(--text-3)", fontSize: "0.9rem", lineHeight: 1.65, marginBottom: "1.2rem", flex: 1 }}>{project.description}</p>
-
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "5px", marginBottom: "1.25rem" }}>
-              {project.tech.map((t) => (
-                <span key={t} className="tag">{t}</span>
-              ))}
-            </div>
-
-            <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
-              {project.links.web && (
-                <a href={project.links.web} target="_blank" rel="noopener noreferrer"
-                  style={{
-                    background: "var(--accent)", color: "white",
-                    padding: "7px 14px", borderRadius: "6px",
-                    fontSize: "13px", fontWeight: 700, textDecoration: "none",
-                    fontFamily: "'Plus Jakarta Sans', sans-serif",
-                  }}>
-                  🌐 Live Site
-                </a>
-              )}
-              {project.links.playstore && (
-                <a href={project.links.playstore} target="_blank" rel="noopener noreferrer"
-                  style={{
-                    background: "rgba(16,185,129,0.15)", color: "var(--green)",
-                    border: "1px solid rgba(16,185,129,0.3)",
-                    padding: "7px 14px", borderRadius: "6px",
-                    fontSize: "13px", fontWeight: 700, textDecoration: "none",
-                    fontFamily: "'Plus Jakarta Sans', sans-serif",
-                  }}>
-                  ▶ Play Store
-                </a>
-              )}
-              {project.links.youtube && (
-                <a href={project.links.youtube} target="_blank" rel="noopener noreferrer"
-                  style={{
-                    background: "rgba(255,0,0,0.1)", color: "#ff4444",
-                    border: "1px solid rgba(255,0,0,0.2)",
-                    padding: "7px 14px", borderRadius: "6px",
-                    fontSize: "13px", fontWeight: 700, textDecoration: "none",
-                    fontFamily: "'Plus Jakarta Sans', sans-serif",
-                  }}>
-                  🎬 Demo Video
-                </a>
-              )}
-            </div>
-          </div>
-        ))}
       </div>
     </section>
+  );
+}
+
+function Featured() {
+  return (
+    <article className="blueprint on-navy overflow-hidden rounded-3xl">
+      <div className="grid gap-10 p-6 sm:p-8 md:p-12 lg:grid-cols-[1fr_1.15fr] lg:gap-14">
+        <div className="flex flex-col">
+          <div className="flex flex-wrap items-center gap-2 text-sm">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-2.5 py-0.5 text-live-on-navy">
+              <span aria-hidden="true" className="size-1.5 rounded-full bg-live-on-navy" />
+              Live
+            </span>
+            <span className="rounded-full bg-amber px-2.5 py-0.5 font-semibold text-navy">{mbo.context}</span>
+          </div>
+          <h3 className="display mt-6 text-[clamp(3rem,7vw,5rem)] leading-none">{mbo.name}</h3>
+          <p className="mt-2 text-lg text-on-navy-muted">{mbo.subtitle}</p>
+
+          <p className="mt-8 flex items-baseline gap-3">
+            <span className="display text-4xl text-amber md:text-5xl">10,000+</span>
+            <span className="text-on-navy-muted">users on iOS and Android</span>
+          </p>
+
+          <ul aria-label="Stack" className="mt-6 flex flex-wrap gap-1.5">
+            {mbo.stack.map((t) => (
+              <li key={t} className="rounded-md border border-white/15 px-2 font-mono text-xs leading-6 text-on-navy">{t}</li>
+            ))}
+          </ul>
+
+          <div className="mt-8 flex flex-wrap gap-x-5 gap-y-2 lg:mt-auto lg:pt-8">
+            {withDemo(mbo.links, mbo.demo).map((l) => <ExternalLink key={l.href} link={l} project={mbo.name} />)}
+          </div>
+        </div>
+
+        <div>
+          <h4 className="text-sm font-semibold">Problem</h4>
+          <p className="mt-1.5 max-w-[60ch] leading-relaxed text-on-navy-muted">{mbo.problem}</p>
+
+          <h4 className="mt-8 text-sm font-semibold">What I built</h4>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+            {mbo.modules.map((m) => (
+              <li key={m.title} className="rounded-xl border border-white/12 bg-navy-2 p-5">
+                <p className="font-semibold">{m.title}</p>
+                <p className="mt-2 text-[0.9375rem] leading-relaxed text-on-navy-muted">{m.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function Status({ status }: { status: Project["status"] }) {
+  const live = status === "Live";
+  return (
+    <span className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-sm ${live ? "border-live/30 text-live" : "border-line text-muted"}`}>
+      {live && <span aria-hidden="true" className="size-1.5 rounded-full bg-live" />}
+      {status}
+    </span>
+  );
+}
+
+function ExternalLink({ link, project }: { link: Link; project: string }) {
+  return (
+    <a href={link.href} target="_blank" rel="noopener noreferrer" className="link">
+      {link.label}
+      <ArrowUpRight size={16} aria-hidden="true" />
+      <span className="sr-only"> for {project} (opens in a new tab)</span>
+    </a>
   );
 }
