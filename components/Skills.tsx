@@ -1,103 +1,27 @@
-"use client";
-
-const skillGroups = [
-  {
-    title: "Languages",
-    icon: "⌨️",
-    skills: ["TypeScript", "JavaScript", "Java", "Dart"],
-  },
-  {
-    title: "Frameworks",
-    icon: "🏗️",
-    skills: ["NestJS", "Express.js", "FastAPI", "React.js", "Flutter"],
-  },
-  {
-    title: "Databases",
-    icon: "🗄️",
-    skills: ["PostgreSQL", "MongoDB", "DynamoDB", "Cassandra"],
-  },
-  {
-    title: "AI / ML",
-    icon: "🤖",
-    skills: ["OpenAI API", "RAG Pipelines", "Vector DBs", "OpenCV", "LLMs"],
-  },
-  {
-    title: "Cloud & DevOps",
-    icon: "☁️",
-    skills: ["AWS EC2/S3/Lambda/RDS", "Docker", "CI/CD"],
-  },
-  {
-    title: "Security & APIs",
-    icon: "🔐",
-    skills: ["JWT", "Passport.js", "REST", "Bcrypt", "Helmet"],
-  },
-  {
-    title: "Billing",
-    icon: "💳",
-    skills: ["Stripe", "Paddle", "OpenMeter"],
-  },
-  {
-    title: "Tools",
-    icon: "🛠️",
-    skills: ["Git", "GitHub", "Swagger", "Postman", "Firebase"],
-  },
+const groups = [
+  { title: "Backend", skills: "Node.js, Express.js, NestJS, FastAPI, REST APIs, microservices, Swagger/OpenAPI" },
+  { title: "Databases", skills: "MongoDB, PostgreSQL, Elasticsearch, DynamoDB, Cassandra" },
+  { title: "Payments", skills: "Stripe (subscriptions, payment intents, webhooks, refunds), Paddle, OpenMeter" },
+  { title: "AI", skills: "OpenAI API, RAG pipelines, vector databases, LLM integration, OpenCV" },
+  { title: "Cloud and DevOps", skills: "AWS (EC2, S3, Lambda, RDS), Docker, CI/CD, Firebase, Git" },
+  { title: "Security", skills: "JWT, OAuth2, Passport.js, RBAC, Bcrypt, Helmet" },
+  { title: "Languages", skills: "TypeScript, JavaScript, Python, Dart, Java" },
+  { title: "Frontend and mobile", skills: "React.js, Flutter" },
 ];
 
 export default function Skills() {
   return (
-    <section
-      id="skills"
-      style={{
-        padding: "6rem 2rem",
-        maxWidth: 1100,
-        margin: "0 auto",
-      }}
-    >
-      <div style={{ marginBottom: "3.5rem" }}>
-        <div className="font-mono" style={{
-          color: "var(--accent)", fontSize: "12px", letterSpacing: "0.15em",
-          marginBottom: "0.75rem",
-        }}>
-          02. WHAT I WORK WITH
-        </div>
-        <h2 className="font-display" style={{
-          fontSize: "clamp(2rem, 4vw, 3rem)",
-          fontWeight: 800,
-          letterSpacing: "-0.03em",
-        }}>
-          Skills & <span className="gradient-text">Technologies</span>
-        </h2>
-      </div>
-
-      <div style={{
-        display: "grid",
-        gridTemplateColumns: "repeat(auto-fill, minmax(240px, 1fr))",
-        gap: "1.2rem",
-      }}>
-        {skillGroups.map((group) => (
-          <div
-            key={group.title}
-            className="card-hover"
-            style={{
-              background: "var(--surface)",
-              border: "1px solid var(--border)",
-              borderRadius: "12px",
-              padding: "1.5rem",
-            }}
-          >
-            <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "1rem" }}>
-              <span style={{ fontSize: "1.3rem" }}>{group.icon}</span>
-              <span className="font-mono" style={{ color: "var(--accent-2)", fontSize: "12px", letterSpacing: "0.08em", textTransform: "uppercase" }}>
-                {group.title}
-              </span>
+    <section id="stack" aria-labelledby="stack-title" className="section">
+      <div className="row">
+        <h2 id="stack-title" className="text-2xl font-semibold tracking-tight">Stack</h2>
+        <dl className="grid gap-x-8 gap-y-4 sm:grid-cols-[11rem_minmax(0,1fr)]">
+          {groups.map((g) => (
+            <div key={g.title} className="contents">
+              <dt className="text-sm font-medium text-muted sm:pt-0.5">{g.title}</dt>
+              <dd className="mb-2 leading-relaxed sm:mb-0">{g.skills}</dd>
             </div>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
-              {group.skills.map((s) => (
-                <span key={s} className="tag">{s}</span>
-              ))}
-            </div>
-          </div>
-        ))}
+          ))}
+        </dl>
       </div>
     </section>
   );

@@ -1,148 +1,74 @@
-"use client";
-
 const jobs = [
   {
-    company: "ITShifts Technologies",
-    role: "Node.js Developer",
-    period: "Feb 2026 – Present",
+    role: "Backend Developer",
+    company: "Innovative Software Solution (ISS)",
+    place: "Remote",
+    period: "May 2026 – Present",
     current: true,
     points: [
-      "Built production backend systems using Node.js with modern architectures",
-      "Implemented Stripe payment processing with subscription & transaction flows",
-      "Built intelligent job assignment systems (ride-hailing-style dispatch)",
-      "Integrated Google Maps APIs for real-time location tracking & geolocation",
-      "Implemented push notifications via Firebase Cloud Messaging (FCM)",
-      "Designed and optimized REST APIs with strong security practices",
+      "Work on the Node.js, Express and MongoDB backend of MBO, a community app with 10,000+ users, serving a Flutter app and a React admin panel",
+      "Stripe payments, the Quran module (multi-language and Tafseer support) and direct messaging between users",
+      "Incident reporting with OTP-verified evidence access, ZIP export and PDF case summaries",
     ],
-    tech: ["Node.js", "Stripe", "Google Maps API", "Firebase FCM", "REST"],
   },
   {
-    company: "AZ Solutions",
+    role: "Node.js Developer",
+    company: "ITShifts Technologies",
+    place: "Islamabad, Pakistan",
+    period: "Feb 2026 – May 2026",
+    points: [
+      "Built the backend for a live on-demand home services platform with real-time job dispatch by location",
+      "Stripe subscriptions, payment intents, webhooks, refunds and failed-charge handling",
+      "Google Maps APIs for live worker tracking and routing, and Firebase push notifications on Android and iOS",
+    ],
+  },
+  {
     role: "Backend Developer",
+    company: "AZ Solutions",
+    place: "Hyderabad, Pakistan",
     period: "Aug 2024 – Nov 2025",
-    current: false,
     points: [
-      "Designed and developed scalable backend systems for multiple production projects",
-      "Built robust REST APIs with strong focus on performance and data integrity",
-      "Managed databases with emphasis on security and reliability",
+      "Delivered backend systems for 3+ production projects with PostgreSQL and MongoDB",
+      "Improved slow endpoints through query refactoring, indexing and caching",
+      "Agreed API contracts with web and mobile teams and wrote API and schema documentation",
     ],
-    tech: ["Node.js", "REST APIs", "PostgreSQL", "MongoDB"],
   },
   {
-    company: "DocuQuik",
     role: "Backend Engineer (Contract)",
+    company: "DocuQuik",
+    place: "Remote",
     period: "May 2024 – Dec 2024",
-    current: false,
     points: [
-      "Built clean-architecture backend for an AI-powered documentation platform",
-      "Implemented RAG pipelines + vector databases for semantic AI search",
-      "Integrated OpenMeter and Paddle for usage metering and billing",
+      "Built the FastAPI backend and RAG pipeline for an AI document Q&A platform",
+      "Integrated OpenMeter usage tracking and Paddle subscription billing",
     ],
-    tech: ["FastAPI", "RAG", "Vector DB", "OpenMeter", "Paddle", "OpenAI"],
   },
 ];
 
 export default function Experience() {
   return (
-    <section
-      id="experience"
-      style={{
-        padding: "6rem 2rem",
-        maxWidth: 900,
-        margin: "0 auto",
-      }}
-    >
-      <div style={{ marginBottom: "3.5rem" }}>
-        <div className="font-mono" style={{
-          color: "var(--accent)", fontSize: "12px", letterSpacing: "0.15em", marginBottom: "0.75rem",
-        }}>
-          03. WHERE I'VE WORKED
-        </div>
-        <h2 className="font-display" style={{
-          fontSize: "clamp(2rem, 4vw, 3rem)",
-          fontWeight: 800,
-          letterSpacing: "-0.03em",
-        }}>
-          Work <span className="gradient-text">Experience</span>
-        </h2>
-      </div>
+    <section id="experience" aria-labelledby="experience-title" className="section">
+      <h2 id="experience-title" className="text-2xl font-semibold tracking-tight">Experience</h2>
 
-      <div style={{ position: "relative" }}>
-        {/* Timeline line */}
-        <div style={{
-          position: "absolute",
-          left: 0,
-          top: 0,
-          bottom: 0,
-          width: "2px",
-          background: "linear-gradient(to bottom, var(--accent), var(--cyan), transparent)",
-          marginLeft: "10px",
-        }} />
-
-        <div style={{ display: "flex", flexDirection: "column", gap: "2.5rem", paddingLeft: "3.5rem" }}>
-          {jobs.map((job) => (
-            <div key={job.company} style={{ position: "relative" }}>
-              {/* Dot */}
-              <div style={{
-                position: "absolute",
-                left: "-3.5rem",
-                top: "6px",
-                width: "22px",
-                height: "22px",
-                borderRadius: "50%",
-                background: job.current ? "var(--accent)" : "var(--surface)",
-                border: "2px solid var(--accent)",
-                boxShadow: job.current ? "0 0 16px var(--accent-glow)" : "none",
-              }} />
-
-              <div
-                className="card-hover"
-                style={{
-                  background: "var(--surface)",
-                  border: "1px solid var(--border)",
-                  borderRadius: "12px",
-                  padding: "1.75rem",
-                }}
-              >
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "0.5rem", marginBottom: "0.5rem" }}>
-                  <div>
-                    <h3 className="font-display" style={{ fontSize: "1.25rem", fontWeight: 700 }}>{job.role}</h3>
-                    <div style={{ color: "var(--accent-2)", fontWeight: 600, marginTop: "2px" }}>{job.company}</div>
-                  </div>
-                  <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                    {job.current && (
-                      <span style={{
-                        background: "rgba(16,185,129,0.15)",
-                        border: "1px solid rgba(16,185,129,0.3)",
-                        color: "var(--green)",
-                        padding: "3px 10px",
-                        borderRadius: "20px",
-                        fontSize: "11px",
-                        fontFamily: "'DM Mono', monospace",
-                      }}>
-                        CURRENT
-                      </span>
-                    )}
-                    <span className="font-mono" style={{ color: "var(--text-3)", fontSize: "12px" }}>{job.period}</span>
-                  </div>
-                </div>
-
-                <ul style={{ margin: "1rem 0", paddingLeft: "1.2rem", color: "var(--text-2)", lineHeight: 1.8, fontSize: "0.95rem" }}>
-                  {job.points.map((p) => (
-                    <li key={p} style={{ marginBottom: "4px" }}>{p}</li>
-                  ))}
-                </ul>
-
-                <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", marginTop: "1rem" }}>
-                  {job.tech.map((t) => (
-                    <span key={t} className="tag">{t}</span>
-                  ))}
-                </div>
-              </div>
+      <ol className="mt-10 md:mt-12">
+        {jobs.map((job) => (
+          <li key={job.company} className="row border-t border-line py-8 first:border-t-0 first:pt-0">
+            <div className="text-sm text-muted tabular-nums">
+              <p>{job.period}</p>
+              {job.current && <p className="mt-1 font-medium text-live">Current role</p>}
             </div>
-          ))}
-        </div>
-      </div>
+            <div>
+              <h3 className="text-lg font-semibold tracking-tight">{job.role}</h3>
+              <p className="mt-0.5 text-muted">
+                {job.company}, {job.place}
+              </p>
+              <ul className="mt-4 max-w-[64ch] list-disc space-y-1.5 pl-5 leading-relaxed marker:text-line">
+                {job.points.map((p) => <li key={p}>{p}</li>)}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }

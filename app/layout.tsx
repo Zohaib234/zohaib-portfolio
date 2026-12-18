@@ -1,89 +1,60 @@
 import type { Metadata } from "next";
+import { IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
+import { SITE_URL, EMAIL, GITHUB, LINKEDIN } from "./site";
 import "./globals.css";
 
+const plexSans = IBM_Plex_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-plex-sans",
+});
+const plexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-plex-mono",
+});
+
+const title = "Zohaib Ahmed | Backend Developer for Node.js, Stripe and AI features";
+const description =
+  "Backend developer with 2+ years of experience building Node.js and NestJS APIs, Stripe payments and AI features. Available for part-time remote work, 10–15 hours a week.";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://zohaibkhoso.dev"),
-  title: {
-    default: "Zohaib Ahmed — Backend Engineer & Full-Stack Developer",
-    template: "%s | Zohaib Ahmed",
-  },
-  description:
-    "Backend-focused Software Engineer specializing in AI integrations, scalable APIs, and cloud systems. Built with NestJS, FastAPI, React & Flutter. Based in Pakistan.",
-  keywords: [
-    "Zohaib Ahmed",
-    "Backend Developer Pakistan",
-    "Node.js Developer",
-    "NestJS Developer",
-    "FastAPI Developer",
-    "React Developer",
-    "Flutter Developer",
-    "AI Integration Engineer",
-    "Full Stack Developer Pakistan",
-    "zohaibkhoso.dev",
-  ],
-  authors: [{ name: "Zohaib Ahmed", url: "https://zohaibkhoso.dev" }],
-  creator: "Zohaib Ahmed",
+  metadataBase: new URL(SITE_URL),
+  title,
+  description,
+  authors: [{ name: "Zohaib Ahmed", url: SITE_URL }],
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://zohaibkhoso.dev",
-    title: "Zohaib Ahmed — Backend Engineer & Full-Stack Developer",
-    description:
-      "Backend-focused Software Engineer specializing in AI integrations, scalable APIs, and cloud systems.",
-    siteName: "Zohaib Ahmed Portfolio",
+    url: "/",
+    siteName: "Zohaib Ahmed",
+    title,
+    description,
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Zohaib Ahmed — Backend Engineer",
-    description:
-      "Backend-focused Software Engineer. NestJS, FastAPI, React, Flutter, AWS.",
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: { index: true, follow: true },
-  },
-  icons: {
-    icon: "/favicon.ico",
-  },
-  alternates: {
-    canonical: "https://zohaibkhoso.dev",
-  },
+  twitter: { card: "summary_large_image", title, description },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Zohaib Ahmed",
+  url: SITE_URL,
+  jobTitle: "Backend Developer",
+  email: `mailto:${EMAIL}`,
+  sameAs: [LINKEDIN, GITHUB],
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=DM+Mono:wght@300;400;500&display=swap"
-          rel="stylesheet"
-        />
+    <html lang="en" className={`${plexSans.variable} ${plexMono.variable}`}>
+      <body className="font-sans">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Person",
-              name: "Zohaib Ahmed",
-              url: "https://zohaibkhoso.dev",
-              jobTitle: "Backend Software Engineer",
-              email: "zhbah234@gmail.com",
-              sameAs: [
-                "https://linkedin.com/in/zohaib-ahmed-491409232",
-                "https://github.com/Zohaib234",
-              ],
-            }),
-          }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
-      </head>
-      <body>{children}</body>
+        {children}
+      </body>
     </html>
   );
 }
